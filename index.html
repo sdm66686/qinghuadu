@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b2f">
+<meta name="description" content="青花渡 · The Cobalt Crossing：以 47 件开放馆藏蓝白瓷器为样本的数字人文研究原型，从窑火、纹样、瓷路与图鉴阅读青花的全球旅程。">
+<title>青花渡 · The Cobalt Crossing</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/hero/plate_fish.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="青花渡首页">
+      <img class="brand-mark" src="assets/hero/plate_fish.webp" alt="" aria-hidden="true">
+      <span class="brand-copy">
+        <b>青花渡</b>
+        <small>THE COBALT CROSSING</small>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="章节导航">
+      <a href="#kiln" data-nav="kiln">窑火</a>
+      <a href="#motifs" data-nav="motifs">纹样</a>
+      <a href="#routes" data-nav="routes">瓷路</a>
+      <a href="#archive" data-nav="archive">图鉴</a>
+      <a href="#method" data-nav="method">研究</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="record-trigger" id="headerRecordOpen" type="button" aria-label="打开我的瓷录" aria-haspopup="dialog" aria-controls="recordOverlay">
+        <span class="record-trigger-label">我的瓷录</span>
+        <b id="headerRecordCount">0</b>
+      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开章节导航" aria-controls="mobileMenu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="header-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="章节导航">
+  <div class="mobile-menu-top">
+    <span class="eyebrow">A JOURNEY THROUGH BLUE</span>
+    <button class="icon-button mobile-menu-close" id="menuClose" type="button" aria-label="关闭章节导航">×</button>
+  </div>
+  <nav class="mobile-nav" aria-label="移动端章节导航">
+    <a href="#kiln"><span>01</span>窑火</a>
+    <a href="#motifs"><span>02</span>纹样</a>
+    <a href="#routes"><span>03</span>瓷路</a>
+    <a href="#archive"><span>04</span>图鉴</a>
+    <a href="#record"><span>05</span>我的瓷录</a>
+    <a href="#method"><span>附</span>研究说明</a>
+  </nav>
+  <p class="mobile-menu-foot">47 件开放馆藏样本 · The Met + Cleveland Museum of Art</p>
+</div>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="hero-chart-lines" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="hero-eyebrow"><span></span> A DIGITAL ATLAS OF BLUE-AND-WHITE PORCELAIN</p>
+      <div class="hero-title-line">
+        <h1 id="heroTitle">青花渡</h1>
+        <span class="hero-seal" aria-hidden="true">瓷</span>
+      </div>
+      <p class="hero-latin">THE COBALT CROSSING</p>
+      <p class="hero-tagline">一碗青花，万里渡海。</p>
+      <p class="hero-desc">从景德镇的窑火出发，穿过印度洋的季风，抵达欧洲的餐桌。沿着钴蓝的足迹，重读一件瓷器的全球旅程。</p>
+      <div class="hero-actions">
+        <a class="button button-porcelain" href="#kiln">开始渡海 <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="#method">看研究说明 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <div class="hero-plate-wrap">
+      <span class="orbit orbit-a" aria-hidden="true"></span>
+      <span class="orbit orbit-b" aria-hidden="true"></span>
+      <span class="orbit orbit-c" aria-hidden="true"></span>
+      <span class="plate-glow" aria-hidden="true"></span>
+      <button class="plate-button" id="heroPlateButton" type="button" aria-label="查看青花鱼纹盘（The Met 39638）的馆藏着录">
+        <img class="hero-plate" src="assets/hero/plate_fish.webp" alt="元代青花鱼纹盘，The Met 39638" fetchpriority="high">
+      </button>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="hero-stats" aria-label="项目概况">
+        <div class="stat"><b id="heroSampleCount">47</b><span>首批样本</span></div>
+        <div class="stat"><b>6</b><span>章节</span></div>
+        <div class="stat"><b id="heroMuseumCount">2</b><span>馆藏来源</span></div>
+      </div>
+      <span class="scroll-hint">SCROLL TO CROSS <i>↓</i></span>
+    </div>
+
+    <div class="hero-caption">
+      <span class="caption-zh">青花鱼纹盘 · 元，14 世纪中期</span>
+      <span class="caption-en">PLATE WITH FISH · YUAN DYNASTY, MID-14TH CENTURY</span>
+      <span class="caption-credit">THE MET · OBJECT 39638 · OPEN ACCESS CC0</span>
+      <button class="caption-link" id="heroPlateLink" type="button">看这件器物的记录 <span aria-hidden="true">↗</span></button>
+    </div>
+  </section>
+
+  <section class="chapter chapter-light kiln" id="kiln" aria-labelledby="kilnTitle">
+    <div class="chapter-inner">
+      <div class="chapter-head">
+        <div>
+          <p class="eyebrow">CHAPTER 01 · KILN &amp; COBALT</p>
+          <h2 id="kilnTitle">窑火，<span class="nowrap">把蓝色烧进瓷里</span></h2>
+        </div>
+        <p class="chapter-lead">把钴料、浓度、温度与气氛换一换，看看青花会如何改变。<br><span class="small-note">一次关于变量的教学示意，不是对某件器物的复原。</span></p>
+      </div>
+
+      <div class="kiln-layout">
+        <div class="kiln-display" id="kilnDisplay">
+          <div class="kiln-display-top">
+            <span>DIGITAL REFERENCE</span>
+            <span>以元代青花鱼纹盘为视觉参照</span>
+          </div>
+          <div class="kiln-plate-frame">
+            <span class="kiln-orbit kiln-orbit-a" aria-hidden="true"></span>
+            <span class="kiln-orbit kiln-orbit-b" aria-hidden="true"></span>
+            <svg class="lab-plate" id="labPlate" viewBox="0 0 600 600" role="img" aria-labelledby="labPlateTitle labPlateDesc">
+              <title id="labPlateTitle">青花鱼纹盘教学示意图</title>
+              <desc id="labPlateDesc">一个白地蓝花的示意瓷盘，中央有鱼、水草与花纹；颜色和釉面会随左侧参数发生变化。</desc>
+              <defs>
+                <radialGradient id="labBodyTone" cx="34%" cy="27%" r="85%">
+                  <stop offset="0" class="body-stop-light"></stop>
+                  <stop offset=".58" class="body-stop-mid"></stop>
+                  <stop offset="1" class="body-stop-shadow"></stop>
+                </radialGradient>
+                <radialGradient id="labSheenTone" cx="28%" cy="19%" r="90%">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".60"></stop>
+                  <stop offset=".35" stop-color="#ffffff" stop-opacity=".17"></stop>
+                  <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+              <circle class="lab-edge" cx="300" cy="300" r="289"></circle>
+              <circle class="lab-body" cx="300" cy="300" r="280" fill="url(#labBodyTone)"></circle>
+              <g class="lab-rim" aria-hidden="true">
+                <circle class="lab-line rim-line-1" cx="300" cy="300" r="270"></circle>
+                <circle class="lab-rim-band" cx="300" cy="300" r="257"></circle>
+                <circle class="lab-line rim-line-2" cx="300" cy="300" r="243"></circle>
+                <circle class="lab-inner-ring" cx="300" cy="300" r="211"></circle>
+                <circle class="lab-inner-ring-2" cx="300" cy="300" r="202"></circle>
+              </g>
+              <g class="lab-motif" aria-hidden="true">
+                <g class="lab-water">
+                  <path d="M300 398 C279 361 278 326 292 292 C304 325 307 362 300 398 Z" class="lab-fill-soft"></path>
+                  <path d="M263 378 C245 343 239 306 249 274 C266 310 273 347 263 378 Z" class="lab-fill-soft"></path>
+                  <path d="M337 377 C355 341 362 306 353 275 C335 309 327 347 337 377 Z" class="lab-fill-soft"></path>
+                  <path d="M231 339 C211 311 208 282 217 257 C233 283 241 312 231 339 Z" class="lab-fill-soft"></path>
+                  <path d="M369 334 C389 308 396 280 388 254 C370 279 361 308 369 334 Z" class="lab-fill-soft"></path>
+                  <path d="M280 376 Q300 391 320 376" class="lab-line-thin"></path>
+                  <path d="M254 393 Q275 407 296 394" class="lab-line-thin"></path>
+                  <path d="M306 397 Q328 409 347 391" class="lab-line-thin"></path>
+                  <g class="lab-seeds">
+                    <circle cx="238" cy="219" r="3.2"></circle><circle cx="263" cy="204" r="2.4"></circle><circle cx="286" cy="215" r="2.8"></circle>
+                    <circle cx="318" cy="206" r="2.7"></circle><circle cx="343" cy="217" r="3.1"></circle><circle cx="369" cy="204" r="2.5"></circle>
+                    <circle cx="392" cy="221" r="2.8"></circle><circle cx="222" cy="243" r="2.4"></circle><circle cx="382" cy="244" r="2.6"></circle>
+                  </g>
+                </g>
+                <g class="lab-fish">
+                  <path class="lab-fish-tail" d="M434 320 L508 285 Q494 320 508 356 L434 329 Z"></path>
+                  <path class="lab-fish-body" d="M216 320 C244 286 318 278 382 297 C404 304 422 313 441 314 L441 329 C422 329 404 337 382 343 C318 362 244 354 216 320 Z"></path>
+                  <path class="lab-fish-fin" d="M295 288 C304 254 335 245 362 259 C347 264 337 276 334 293 Z"></path>
+                  <path class="lab-fish-fin" d="M298 349 C309 381 336 390 362 374 C347 369 337 358 334 343 Z"></path>
+                  <path class="lab-fish-fin" d="M309 324 C298 350 300 369 315 380 C319 359 324 342 342 329 Z"></path>
+                  <path class="lab-white-line" d="M270 312 Q278 320 270 328 M287 307 Q296 320 287 333 M304 304 Q314 320 304 336 M321 306 Q331 320 321 333 M338 309 Q347 320 338 331"></path>
+                  <path class="lab-line-thin" d="M244 303 Q252 320 244 337"></path>
+                  <circle cx="238" cy="313" r="8.3" class="lab-eye"></circle>
+                  <circle cx="240" cy="313" r="3.1" class="lab-eye-pupil"></circle>
+                  <path class="lab-line-thin" d="M216 320 L199 313 M216 320 L199 328"></path>
+                  <g class="lab-scales">
+                    <circle cx="271" cy="320" r="2.4"></circle><circle cx="291" cy="318" r="2.4"></circle><circle cx="311" cy="317" r="2.4"></circle>
+                    <circle cx="331" cy="316" r="2.4"></circle><circle cx="351" cy="317" r="2.4"></circle><circle cx="371" cy="320" r="2.4"></circle>
+                    <circle cx="298" cy="334" r="2.1"></circle><circle cx="321" cy="333" r="2.1"></circle><circle cx="344" cy="331" r="2.1"></circle>
+                  </g>
+                </g>
+                <g class="lab-flowers">
+                  <g transform="translate(195 191)">
+                    <ellipse rx="8" ry="20" transform="rotate(0)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(60)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(120)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(180)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(240)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(300)"></ellipse>
+                    <circle r="7" class="lab-flower-center"></circle>
+                  </g>
+                  <g transform="translate(406 192) scale(.86)">
+                    <ellipse rx="8" ry="20" transform="rotate(0)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(60)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(120)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(180)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(240)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(300)"></ellipse>
+                    <circle r="7" class="lab-flower-center"></circle>
+                  </g>
+                  <g transform="translate(300 157) scale(.92)">
+                    <ellipse rx="8" ry="20" transform="rotate(0)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(60)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(120)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(180)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(240)"></ellipse>
+                    <ellipse rx="8" ry="20" transform="rotate(300)"></ellipse>
+                    <circle r="7" class="lab-flower-center"></circle>
+                  </g>
+                </g>
+                <g class="lab-iron" id="labIron">
+                  <circle cx="277" cy="250" r="2.2"></circle><circle cx="317" cy="244" r="1.6"></circle><circle cx="343" cy="258" r="2.4"></circle>
+                  <circle cx="236" cy="278" r="1.8"></circle><circle cx="190" cy="303" r="1.6"></circle><circle cx="199" cy="347" r="1.4"></circle>
+                  <circle cx="273" cy="366" r="1.8"></circle><circle cx="308" cy="374" r="1.2"></circle><circle cx="356" cy="367" r="1.7"></circle>
+                  <circle cx="393" cy="340" r="1.7"></circle><circle cx="416" cy="299" r="1.4"></circle><circle cx="377" cy="264" r="1.5"></circle>
+                  <circle cx="332" cy="231" r="1.3"></circle><circle cx="222" cy="223" r="1.5"></circle><circle cx="387" cy="216" r="1.3"></circle>
+                </g>
+              </g>
+              <ellipse class="lab-sheen" cx="206" cy="176" rx="146" ry="94" fill="url(#labSheenTone)" transform="rotate(-28 206 176)" aria-hidden="true"></ellipse>
+            </svg>
+          </div>
+          <div class="kiln-display-bottom">
+            <span>示意图 · 非真实器物</span>
+            <span id="labStageCaption">苏麻离青 · 还原气氛 · 1300°C</span>
+          </div>
+        </div>
+
+        <div class="kiln-panel">
+          <div class="control-group">
+            <div class="control-heading">
+              <span class="control-label">钴料来源</span>
+              <span class="control-hint" id="cobaltHint">进口钴料：高铁、低锰，常呈深蓝与铁锈斑。</span>
+            </div>
+            <div class="segmented" id="cobaltSourceGroup" role="group" aria-label="选择钴料来源">
+              <button type="button" class="seg is-active" data-source="sumali" aria-pressed="true">苏麻离青<small>进口</small></button>
+              <button type="button" class="seg" data-source="pingdeng" aria-pressed="false">平等青<small>国产</small></button>
+              <button type="button" class="seg" data-source="oxide" aria-pressed="false">氧化钴<small>近现代</small></button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-heading">
+              <label class="control-label" for="cobaltConcentration">钴料浓度</label>
+              <output class="control-value" id="concentrationValue" for="cobaltConcentration">中等 · 3</output>
+            </div>
+            <div class="range-wrap">
+              <span>低</span>
+              <input type="range" id="cobaltConcentration" min="1" max="5" step="1" value="3">
+              <span>高</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-heading">
+              <label class="control-label" for="kilnTemperature">窑温</label>
+              <output class="control-value" id="temperatureValue" for="kilnTemperature">1300°C</output>
+            </div>
+            <div class="range-wrap">
+              <span>1220°C</span>
+              <input type="range" id="kilnTemperature" min="1220" max="1360" step="10" value="1300">
+              <span>1360°C</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-heading">
+              <span class="control-label">窑内气氛</span>
+              <span class="control-hint">还原让蓝色更沉；氧化时可能泛灰。</span>
+            </div>
+            <div class="segmented" id="atmosphereGroup" role="group" aria-label="选择窑内气氛">
+              <button type="button" class="seg is-active" data-atmosphere="reduce" aria-pressed="true">还原</button>
+              <button type="button" class="seg" data-atmosphere="oxidize" aria-pressed="false">氧化</button>
+            </div>
+          </div>
+
+          <div class="kiln-result" id="kilnResult" aria-live="polite">
+            <div class="result-status">
+              <span class="status-dot" id="kilnStatusDot"></span>
+              <span id="kilnStatus">尚未入窑</span>
+              <span class="result-tag">示意</span>
+            </div>
+            <div class="result-grid">
+              <div><span>发色</span><strong id="kilnColorText">—</strong></div>
+              <div><span>成瓷</span><strong id="kilnBodyText">—</strong></div>
+              <div><span>提示</span><strong id="kilnNoteText">—</strong></div>
+            </div>
+            <p class="result-caption" id="kilnResultCaption">调整参数，点击“入窑”，生成一张自己的烧成卡。</p>
+          </div>
+
+          <div class="kiln-actions">
+            <button class="button button-cobalt" id="fireKiln" type="button">入窑 <span aria-hidden="true">→</span></button>
+            <button class="button button-outline-dark" id="saveKiln" type="button" disabled>收进我的瓷录</button>
+          </div>
+          <p class="fineprint">教学示意：结果由人工设定的定性关系生成，不能用于预测真实烧成，也不能代替成分分析、工艺复原或器物鉴定。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter chapter-dark motifs" id="motifs" aria-labelledby="motifsTitle">
+    <div class="chapter-inner">
+      <div class="chapter-head">
+        <div>
+          <p class="eyebrow">CHAPTER 02 · MOTIFS</p>
+          <h2 id="motifsTitle">纹样的星图</h2>
+        </div>
+        <p class="chapter-lead">点一颗星，看看它连接了哪些器物，又与哪些纹样共同出现。<br><span class="small-note">圆越大，标记的器物越多；线表示在同一件器物上出现。</span></p>
+      </div>
+
+      <div class="motif-layout">
+        <div class="motif-map-wrap">
+          <div class="motif-map-top">
+            <span>WORKING MOTIF INDEX</span>
+            <span id="motifMapMeta">15 个标签 · 47 件器物</span>
+          </div>
+          <svg class="motif-map" id="motifMap" viewBox="0 0 1000 660" role="group" aria-label="青花纹样关系星图。节点为纹样，连线为共同出现在同一件器物上的纹样。"></svg>
+          <div class="motif-map-foot">
+            <span><i class="mini-star"></i>标签为项目组的工作标签</span>
+            <span><i class="mini-line"></i>共现关系不是馆方分类</span>
+          </div>
+        </div>
+        <aside class="motif-panel" id="motifPanel" aria-live="polite" aria-label="纹样详情">
+          <div class="motif-placeholder">
+            <p class="eyebrow">SELECT A MOTIF</p>
+            <h3>点一颗星。</h3>
+            <p>这些标签来自器物标题与图像观察，不是馆方的纹样分类。最大的星是“花卉”，因为它是范围最宽的标签，而不是因为它最重要。</p>
+            <div class="motif-list" id="motifList"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter chapter-dark routes" id="routes" aria-labelledby="routesTitle">
+    <div class="chapter-inner">
+      <div class="chapter-head">
+        <div>
+          <p class="eyebrow">CHAPTER 03 · SEA ROAD</p>
+          <h2 id="routesTitle">瓷路，<span class="nowrap">蓝色怎样渡过海洋</span></h2>
+        </div>
+        <p class="chapter-lead">沿三个时代的海路示意，看景德镇、港口、欧洲与日本如何被同一片蓝联系起来。<br><span class="small-note">这是研究性的叙事地图，不是任何单件器物的流传证明。</span></p>
+      </div>
+
+      <div class="route-layout">
+        <div class="route-map-card">
+          <div class="route-tabs-row">
+            <div class="phase-tabs" id="phaseTabs" role="tablist" aria-label="航路时代"></div>
+            <span class="route-tag">示意航线</span>
+          </div>
+          <div class="route-chart-wrap">
+            <div id="routeChart" class="route-chart" role="img" aria-label="青花瓷跨海航线示意地图"></div>
+            <div class="map-fallback" id="routeChartFallback" hidden>地图暂时无法载入；请查看下方文字说明。</div>
+          </div>
+          <div class="route-legend" aria-label="地图图例">
+            <span><i class="dot dot-production"></i>产地</span>
+            <span><i class="dot dot-port"></i>港口</span>
+            <span><i class="dot dot-destination"></i>终点</span>
+            <span><i class="line line-core"></i>主线航段</span>
+            <span><i class="line line-branch"></i>支线航段</span>
+          </div>
+          <p class="route-disclaimer" id="routeNotice"></p>
+        </div>
+
+        <aside class="route-panel" id="routePanel" aria-live="polite">
+          <p class="eyebrow" id="phaseKicker">PHASE 01</p>
+          <h3 id="phaseTitle">—</h3>
+          <p class="phase-years" id="phaseYears">—</p>
+          <p class="phase-story" id="phaseStory">—</p>
+          <div class="phase-objects" id="phaseObjects"></div>
+          <div class="phase-actions">
+            <button class="text-link text-link-light" id="phaseToArchive" type="button">在图鉴中查看这一时期的样本 <span aria-hidden="true">→</span></button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter chapter-light archive" id="archive" aria-labelledby="archiveTitle">
+    <div class="chapter-inner">
+      <div class="chapter-head">
+        <div>
+          <p class="eyebrow">CHAPTER 04 · OBJECT ARCHIVE</p>
+          <h2 id="archiveTitle">青花图鉴</h2>
+        </div>
+        <p class="chapter-lead">47 件来自 The Met 与克利夫兰艺术博物馆的开放蓝白器。器物标题保留馆方英文，中文为项目译名；每条记录都可回到馆方页面。</p>
+      </div>
+
+      <div class="archive-toolbar">
+        <label class="search-box" for="archiveSearch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="archiveSearch" type="search" placeholder="搜索标题、纹样、产地或机构…" autocomplete="off">
+        </label>
+        <button class="filter-toggle" id="savedOnlyToggle" type="button" aria-pressed="false">只看我的收藏</button>
+        <button class="text-button" id="resetArchive" type="button">重置筛选</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-block">
+          <span class="filter-label">地区</span>
+          <div class="chips" id="regionChips" role="group" aria-label="地区筛选"></div>
+        </div>
+        <div class="filter-selects">
+          <label><span>起始世纪</span><select id="centurySelect" aria-label="起始世纪"></select></label>
+          <label><span>器形</span><select id="typeSelect" aria-label="器形"></select></label>
+        </div>
+      </div>
+
+      <div class="archive-summary">
+        <p id="archiveSummary" aria-live="polite">正在读取图鉴…</p>
+        <div class="active-filters" id="activeFilters"></div>
+      </div>
+
+      <div class="object-grid" id="objectGrid" aria-live="polite"></div>
+      <div class="archive-empty" id="archiveEmpty" hidden>
+        <p class="eyebrow">NO OBJECTS FOUND</p>
+        <h3>这一组筛选暂时没有器物。</h3>
+        <p>试试清除纹样筛选、换一个地区，或者把搜索词缩短。</p>
+        <button class="button button-blue" id="archiveEmptyReset" type="button">重置筛选</button>
+      </div>
+      <div class="archive-more-row">
+        <button class="button button-outline-dark" id="loadMore" type="button" hidden>加载更多</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter chapter-dark record-callout" id="record" aria-labelledby="recordTitle">
+    <div class="chapter-inner record-callout-grid">
+      <div>
+        <p class="eyebrow">CHAPTER 05 · FIELD NOTEBOOK</p>
+        <h2 id="recordTitle">把看过的，<span class="nowrap">留成自己的瓷录。</span></h2>
+        <p class="chapter-lead">收藏器物、收起烧成卡、写下观察，再把两三件放在一起比较。所有内容只保存在当前浏览器。</p>
+        <button class="button button-porcelain" id="recordSectionOpen" type="button" aria-haspopup="dialog" aria-controls="recordOverlay">打开我的瓷录 <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="record-overview" aria-label="当前瓷录概况">
+        <div class="record-overview-item"><b id="recordOverviewObjects">0</b><span>器物</span></div>
+        <div class="record-overview-item"><b id="recordOverviewKilns">0</b><span>烧成卡</span></div>
+        <div class="record-overview-item"><b id="recordOverviewMotifs">0</b><span>纹样</span></div>
+        <p>只有你能看到这些记录。关闭浏览器后，它们仍会留在本机。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter chapter-light method" id="method" aria-labelledby="methodTitle">
+    <div class="chapter-inner">
+      <div class="chapter-head">
+        <div>
+          <p class="eyebrow">FIELD NOTES · SOURCES &amp; BOUNDARIES</p>
+          <h2 id="methodTitle">把方法也放到展台上</h2>
+        </div>
+        <p class="chapter-lead">这份研究原型用 47 件器物做了一次关于蓝与白的切片。它不假装完整，也不替器物说话。</p>
+      </div>
+
+      <div class="method-stats" id="methodStats"></div>
+
+      <div class="method-grid">
+        <div class="method-copy">
+          <p class="method-intro">“青花渡”把博物馆的开放记录重新组织成一条旅程：从一件鱼纹盘开始，经过窑火、纹样与海上路线，再回到一件件具体的器物。它既是一个观看的入口，也是一份关于“我们怎样知道”的说明。</p>
+          <h3>我们怎样选</h3>
+          <ul class="method-list" id="methodSelection"></ul>
+          <p class="method-note">样本以“有图像、开放授权、蓝白装饰”为基本门槛，再由项目组按标题与图像进行人工筛选。它不是随机抽样，也不能代表各馆全部蓝白瓷收藏。</p>
+        </div>
+        <aside class="method-sources-wrap">
+          <h3>数据来源</h3>
+          <div class="source-list" id="methodSources"></div>
+          <div class="method-downloads">
+            <a class="download-link" href="data/objects.json" download>下载 objects.json <span aria-hidden="true">↗</span></a>
+            <a class="download-link" href="data/routes.json" download>下载 routes.json <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="method-boundaries">
+        <h3>边界与误读</h3>
+        <div class="boundary-grid" id="methodBoundaries"></div>
+      </div>
+
+      <div class="method-reading">
+        <h3>继续阅读</h3>
+        <ol id="methodReading"></ol>
+      </div>
+
+      <div class="method-disclaimer">
+        <p>“青花渡”是独立课程研究原型，不是 The Metropolitan Museum of Art、Cleveland Museum of Art 或任何机构的官方项目。图像权利以各馆原始记录为准。所有中文题名、项目归类与叙事文字均为项目组译写或研究解释，应与馆方原始字段分开阅读。</p>
+        <p class="method-generated" id="methodGenerated"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/hero/plate_fish.webp" alt="" aria-hidden="true">
+      <div>
+        <b>青花渡</b>
+        <span>THE COBALT CROSSING</span>
+      </div>
+    </div>
+    <p class="footer-note">一碗青花，万里渡海。<br>从 47 件开放馆藏出发，继续追问蓝色如何流动。</p>
+    <div class="footer-meta">
+      <span>研究原型 v0.1 · 2026</span>
+      <span>The Met · Cleveland Museum of Art</span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- My porcelain record drawer -->
+<div class="overlay" id="recordOverlay" aria-hidden="true">
+  <div class="overlay-backdrop" id="recordBackdrop"></div>
+  <aside class="record-drawer" role="dialog" aria-modal="true" aria-labelledby="recordDrawerTitle" tabindex="-1">
+    <div class="record-drawer-head">
+      <div>
+        <p class="eyebrow">RESEARCH RECORD</p>
+        <h2 id="recordDrawerTitle">我的瓷录 <span class="count-pill" id="recordDrawerCount">0</span></h2>
+      </div>
+      <button class="icon-button" id="recordClose" type="button" aria-label="关闭我的瓷录">×</button>
+    </div>
+    <p class="record-intro">把看过的、烧过的、记住的，留在这里。<br>内容只保存在当前浏览器，也可以导出成 Markdown。</p>
+    <div class="record-tabs" role="tablist" aria-label="瓷录分类">
+      <button class="record-tab is-active" type="button" role="tab" data-record-tab="objects" aria-selected="true">器物 <span id="tabCountObjects">0</span></button>
+      <button class="record-tab" type="button" role="tab" data-record-tab="kilns" aria-selected="false">烧成卡 <span id="tabCountKilns">0</span></button>
+      <button class="record-tab" type="button" role="tab" data-record-tab="motifs" aria-selected="false">纹样 <span id="tabCountMotifs">0</span></button>
+    </div>
+    <div class="record-compare-row" id="recordCompareRow">
+      <button class="button button-outline-dark button-small" id="recordCompare" type="button" disabled>并置比较 <span id="recordCompareCount">0</span></button>
+      <span class="record-compare-hint">勾选 2—3 件器物，并排读它们的差异</span>
+    </div>
+    <div class="record-body" id="recordBody"></div>
+    <div class="record-footer">
+      <div class="record-footer-actions">
+        <button class="text-button" id="recordExport" type="button">导出 Markdown <span aria-hidden="true">↓</span></button>
+        <button class="text-button text-button-danger" id="recordClear" type="button">清空瓷录</button>
+      </div>
+      <p class="record-storage-note">仅本机存储 · 不会上传到服务器</p>
+    </div>
+  </aside>
+</div>
+
+<!-- Object detail modal -->
+<div class="overlay modal-overlay" id="detailModal" aria-hidden="true">
+  <div class="overlay-backdrop" id="detailBackdrop"></div>
+  <section class="modal-card detail-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle" tabindex="-1">
+    <button class="icon-button modal-close" id="detailClose" type="button" aria-label="关闭器物详情">×</button>
+    <div class="detail-layout" id="detailContent"></div>
+  </section>
+</div>
+
+<!-- Compare modal -->
+<div class="overlay modal-overlay" id="compareModal" aria-hidden="true">
+  <div class="overlay-backdrop" id="compareBackdrop"></div>
+  <section class="modal-card compare-card" role="dialog" aria-modal="true" aria-labelledby="compareTitle" tabindex="-1">
+    <div class="compare-head">
+      <div>
+        <p class="eyebrow">OBJECTS IN DIALOGUE</p>
+        <h2 id="compareTitle">并置比较</h2>
+      </div>
+      <button class="icon-button" id="compareClose" type="button" aria-label="关闭并置比较">×</button>
+    </div>
+    <p class="compare-lead">把 2—3 件器物放在同一张桌上，先看材料、年代与地域，再看哪些差异是数据本身没有回答的。</p>
+    <div class="compare-grid" id="compareGrid"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/echarts.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

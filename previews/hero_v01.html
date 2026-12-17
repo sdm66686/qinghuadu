@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青花渡 · The Cobalt Crossing — 首屏概念</title>
+<style>
+  :root{
+    --paper:#f4f1e8;
+    --paper-dim:#d9e3ec;
+    --ink:#051321;
+    --cobalt:#0a2136;
+    --cobalt-glow:#1b507a;
+    --ice:#a9cbe9;
+    --ice-dim:#789bbc;
+    --muted:#8ea9c0;
+    --copper:#b44735;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:"Noto Serif SC","STSong","SimSun",serif;
+    overflow:hidden;
+  }
+  a{color:inherit}
+  .stage{
+    position:relative;
+    height:100vh;
+    min-height:760px;
+    overflow:hidden;
+    isolation:isolate;
+    background:
+      radial-gradient(ellipse 78% 100% at 79% 48%, rgba(35,100,151,.78) 0%, rgba(16,56,91,.64) 26%, rgba(8,28,49,.30) 55%, rgba(5,19,33,0) 76%),
+      radial-gradient(ellipse 55% 80% at 5% 100%, rgba(14,46,75,.62), transparent 72%),
+      linear-gradient(118deg, #071d31 0%, #06182a 46%, #04111f 100%);
+  }
+  .stage::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background:
+      linear-gradient(rgba(161,203,239,.058) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(161,203,239,.058) 1px, transparent 1px);
+    background-size:96px 96px;
+    -webkit-mask-image:radial-gradient(ellipse 64% 85% at 78% 48%, #000 0%, rgba(0,0,0,.68) 42%, transparent 75%);
+    mask-image:radial-gradient(ellipse 64% 85% at 78% 48%, #000 0%, rgba(0,0,0,.68) 42%, transparent 75%);
+    pointer-events:none;
+  }
+  .stage::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background:
+      linear-gradient(90deg, rgba(3,12,22,.70) 0%, rgba(3,12,22,.23) 43%, transparent 66%),
+      linear-gradient(0deg, rgba(2,10,18,.74) 0%, transparent 31%),
+      linear-gradient(180deg, rgba(2,10,18,.56) 0%, transparent 23%);
+    pointer-events:none;
+  }
+  header{
+    position:absolute;
+    top:0; left:0; right:0;
+    z-index:5;
+    height:98px;
+    padding:0 6.2vw;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+  }
+  .brand-seal{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    object-fit:cover;
+    box-shadow:0 0 0 1px rgba(208,231,250,.34), 0 8px 20px rgba(0,0,0,.28);
+    background:#e8f0f4;
+  }
+  .brand-copy{display:flex;flex-direction:column;gap:4px}
+  .brand-copy b{
+    font-size:17px;
+    font-weight:600;
+    letter-spacing:.12em;
+    color:#f4f2e9;
+  }
+  .brand-copy small{
+    font-family:"Baskerville","Georgia",serif;
+    font-size:8px;
+    letter-spacing:.26em;
+    color:#7fa3c2;
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    gap:34px;
+    margin-left:auto;
+    margin-right:40px;
+  }
+  nav a{
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:12px;
+    letter-spacing:.18em;
+    color:#b6cadb;
+    text-decoration:none;
+    padding:8px 0;
+    transition:color .25s ease;
+  }
+  nav a:hover{color:#fff}
+  nav a.nav-last{
+    color:#eef2f1;
+    border-left:1px solid rgba(165,202,235,.25);
+    padding-left:28px;
+  }
+  .lang{
+    font-family:"Baskerville","Georgia",serif;
+    font-size:10px;
+    letter-spacing:.18em;
+    color:#aac5dd;
+    border:1px solid rgba(165,202,235,.27);
+    padding:9px 12px;
+    border-radius:999px;
+    background:rgba(6,23,40,.18);
+  }
+  .hero-copy{
+    position:absolute;
+    left:7.6vw;
+    top:214px;
+    z-index:4;
+    width:750px;
+  }
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:0 0 28px;
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:9px;
+    font-weight:500;
+    letter-spacing:.27em;
+    color:#93b7d6;
+  }
+  .eyebrow::before{
+    content:"";
+    display:block;
+    width:34px;
+    height:1px;
+    background:rgba(157,195,229,.58);
+  }
+  .title-line{
+    display:flex;
+    align-items:flex-start;
+    gap:22px;
+    margin:0;
+  }
+  h1{
+    margin:0;
+    font-size:clamp(112px,8.7vw,170px);
+    line-height:.94;
+    font-weight:500;
+    letter-spacing:.055em;
+    color:#f5f3eb;
+    text-shadow:0 16px 50px rgba(0,0,0,.25);
+  }
+  .seal{
+    display:grid;
+    place-items:center;
+    width:34px;
+    height:48px;
+    margin-top:12px;
+    background:var(--copper);
+    color:#f7eee3;
+    font-size:21px;
+    line-height:1;
+    writing-mode:vertical-rl;
+    letter-spacing:.05em;
+    box-shadow:inset 0 0 0 1px rgba(255,238,224,.25), 0 8px 25px rgba(0,0,0,.18);
+    transform:rotate(2.5deg);
+    opacity:.94;
+  }
+  .latin{
+    margin:18px 0 0;
+    font-family:"Baskerville","Georgia",serif;
+    font-size:17px;
+    line-height:1.2;
+    letter-spacing:.44em;
+    color:#9bc1e2;
+  }
+  .tagline{
+    margin:43px 0 0;
+    font-size:29px;
+    font-weight:400;
+    letter-spacing:.16em;
+    color:#eaf1f6;
+  }
+  .desc{
+    max-width:468px;
+    margin:17px 0 0;
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:14px;
+    line-height:2.02;
+    letter-spacing:.055em;
+    color:#a8bfd3;
+  }
+  .actions{
+    display:flex;
+    align-items:center;
+    gap:25px;
+    margin-top:33px;
+  }
+  .enter{
+    display:inline-flex;
+    align-items:center;
+    gap:31px;
+    padding:14px 18px 14px 25px;
+    border-radius:999px;
+    background:var(--paper);
+    color:#0b2237;
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.20em;
+    text-decoration:none;
+    box-shadow:0 14px 38px rgba(0,0,0,.25);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .enter:hover{transform:translateY(-2px); box-shadow:0 18px 42px rgba(0,0,0,.34)}
+  .enter i{
+    font-family:"Baskerville","Georgia",serif;
+    font-size:20px;
+    font-style:normal;
+    font-weight:400;
+    line-height:1;
+    letter-spacing:0;
+  }
+  .read-method{
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:11px;
+    letter-spacing:.14em;
+    color:#c3d8e9;
+    text-decoration:none;
+    border-bottom:1px solid rgba(165,202,235,.38);
+    padding-bottom:4px;
+  }
+  .bottom-left{
+    position:absolute;
+    left:7.6vw;
+    bottom:43px;
+    z-index:4;
+    display:flex;
+    align-items:flex-end;
+    gap:42px;
+  }
+  .stats{display:flex;align-items:baseline;gap:34px}
+  .stat{display:flex;align-items:baseline;gap:9px}
+  .stat b{
+    font-family:"Baskerville","Georgia",serif;
+    font-size:26px;
+    font-weight:400;
+    line-height:1;
+    color:#e8f0f6;
+    letter-spacing:.02em;
+  }
+  .stat span{
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:10px;
+    letter-spacing:.15em;
+    color:#7e9bb4;
+  }
+  .scroll-hint{
+    transform:translateY(2px);
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-family:"Baskerville","Georgia",serif;
+    font-size:9px;
+    letter-spacing:.22em;
+    color:#819fb9;
+  }
+  .scroll-hint::before{
+    content:"↓";
+    font-family:"Baskerville","Georgia",serif;
+    font-size:15px;
+    color:#b6d2e8;
+  }
+  .plate-wrap{
+    position:absolute;
+    z-index:2;
+    right:4.2vw;
+    top:50%;
+    width:min(38.5vw, 725px);
+    aspect-ratio:1;
+    transform:translateY(-50%);
+  }
+  .orbit{
+    position:absolute;
+    border-radius:50%;
+    pointer-events:none;
+  }
+  .orbit-1{
+    inset:-13%;
+    border:1px solid rgba(154,197,235,.15);
+  }
+  .orbit-2{
+    inset:-25%;
+    border:1px dashed rgba(154,197,235,.13);
+  }
+  .orbit-3{
+    inset:-39%;
+    border:1px solid rgba(154,197,235,.07);
+  }
+  .plate-glow{
+    position:absolute;
+    inset:6%;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(82,151,205,.34), rgba(25,79,124,.10) 48%, transparent 68%);
+    filter:blur(22px);
+    pointer-events:none;
+  }
+  .plate{
+    position:relative;
+    z-index:2;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+    filter:drop-shadow(0 42px 62px rgba(0,0,0,.50)) drop-shadow(0 0 54px rgba(94,167,226,.15));
+    transform:rotate(-2deg);
+    animation:float 7s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(-2deg)}
+    50%{transform:translateY(-10px) rotate(-1.1deg)}
+  }
+  .plate-caption{
+    position:absolute;
+    right:6.2vw;
+    bottom:43px;
+    z-index:5;
+    width:min(34vw, 500px);
+    text-align:right;
+    color:#7694ad;
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:9px;
+    line-height:1.85;
+    letter-spacing:.11em;
+  }
+  .plate-caption .object-name{
+    display:block;
+    color:#bfd5e6;
+    font-size:10px;
+    letter-spacing:.10em;
+  }
+  .plate-caption .credit{
+    display:block;
+    font-family:"Baskerville","Georgia",serif;
+    font-size:8.5px;
+    letter-spacing:.18em;
+    color:#5f7f99;
+  }
+  .top-rule{
+    position:absolute;
+    top:97px;
+    left:6.2vw;
+    right:6.2vw;
+    height:1px;
+    z-index:3;
+    background:linear-gradient(90deg, rgba(162,202,237,.22), transparent 36%, rgba(162,202,237,.13));
+    pointer-events:none;
+  }
+  .version-mark{
+    position:absolute;
+    right:6.2vw;
+    top:110px;
+    z-index:4;
+    font-family:"Baskerville","Georgia",serif;
+    font-size:8px;
+    letter-spacing:.22em;
+    color:rgba(148,181,210,.46);
+  }
+  @media(max-width:1100px){
+    .hero-copy{width:620px;top:190px}
+    .plate-wrap{width:44vw;right:-2vw}
+    nav{gap:21px;margin-right:24px}
+    .plate-caption{width:40vw}
+  }
+  @media(max-width:850px){
+    body{overflow:auto}
+    .stage{height:auto;min-height:100vh;padding-bottom:75px}
+    header{height:82px;padding:0 24px}
+    nav,.top-rule,.version-mark{display:none}
+    .hero-copy{position:relative;left:auto;top:auto;width:auto;padding:150px 28px 0}
+    h1{font-size:112px}
+    .latin{font-size:13px;letter-spacing:.28em}
+    .tagline{font-size:23px}
+    .plate-wrap{position:relative;right:auto;top:auto;width:78vw;margin:42px auto 0;transform:none}
+    .plate-caption{position:relative;right:auto;bottom:auto;width:auto;padding:25px 28px 0;text-align:left}
+    .bottom-left{position:relative;left:auto;bottom:auto;padding:40px 28px 0}
+    .scroll-hint{display:none}
+    .stats{flex-wrap:wrap;gap:18px 28px}
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="top-rule"></div>
+  <header>
+    <a class="brand" href="#" aria-label="青花渡 · The Cobalt Crossing">
+      <img class="brand-seal" src="../assets/hero/plate_fish.webp" alt="">
+      <span class="brand-copy">
+        <b>青花渡</b>
+        <small>THE COBALT CROSSING</small>
+      </span>
+    </a>
+    <nav aria-label="章节导航">
+      <a href="#">窑火</a>
+      <a href="#">纹样</a>
+      <a href="#">瓷路</a>
+      <a href="#">图鉴</a>
+      <a href="#" class="nav-last">我的瓷录</a>
+    </nav>
+    <span class="lang">中 / EN</span>
+  </header>
+
+  <div class="version-mark">CONCEPT PREVIEW · V0.1</div>
+
+  <section class="hero-copy" aria-labelledby="site-title">
+    <p class="eyebrow">A DIGITAL ATLAS OF BLUE-AND-WHITE PORCELAIN</p>
+    <div class="title-line">
+      <h1 id="site-title">青花渡</h1>
+      <span class="seal" aria-hidden="true">瓷</span>
+    </div>
+    <p class="latin">THE COBALT CROSSING</p>
+    <p class="tagline">一碗青花，万里渡海。</p>
+    <p class="desc">从景德镇的窑火出发，穿过印度洋的季风，抵达欧洲的餐桌。沿着钴蓝的足迹，重读一件瓷器的全球旅程。</p>
+    <div class="actions">
+      <a class="enter" href="#kiln">开始渡海 <i>→</i></a>
+      <a class="read-method" href="#method">看研究说明 ↗</a>
+    </div>
+  </section>
+
+  <div class="plate-wrap" aria-hidden="true">
+    <span class="orbit orbit-1"></span>
+    <span class="orbit orbit-2"></span>
+    <span class="orbit orbit-3"></span>
+    <span class="plate-glow"></span>
+    <img class="plate" src="../assets/hero/plate_fish.webp" alt="">
+  </div>
+
+  <div class="bottom-left">
+    <div class="stats" aria-label="项目规模">
+      <div class="stat"><b>6</b><span>章节</span></div>
+      <div class="stat"><b>150+</b><span>开放藏品</span></div>
+      <div class="stat"><b>1</b><span>条海上瓷路</span></div>
+    </div>
+    <span class="scroll-hint">SCROLL TO CROSS</span>
+  </div>
+
+  <div class="plate-caption">
+    <span class="object-name">青花鱼纹盘 · 元，14 世纪中期</span>
+    <span>PLATE WITH FISH · YUAN DYNASTY, MID-14TH CENTURY · JINGDEZHEN WARE</span>
+    <span class="credit">THE MET · OBJECT 39638 · OPEN ACCESS CC0</span>
+  </div>
+</main>
+</body>
+</html>

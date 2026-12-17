@@ -1,0 +1,7 @@
+data_raw/
+test/
+*.zip
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store

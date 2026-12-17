@@ -1,0 +1,107 @@
+[
+  {
+    "key": "fish",
+    "zh": "鱼",
+    "en": "Fish",
+    "family": "water",
+    "description": "鱼纹常与水藻、莲荷同现；在中文语境里，“鱼”与“余”谐音，也常作为水族图式出现。这里的标签只根据标题或可见图像标出鱼的形象，不替每件器物指定具体寓意。"
+  },
+  {
+    "key": "crab",
+    "zh": "蟹",
+    "en": "Crab",
+    "family": "water",
+    "description": "蟹纹在样本中很少，与鱼、水藻一起构成水族图式。稀有标签能反过来提醒我们：样本不是均匀覆盖所有纹样的。"
+  },
+  {
+    "key": "lotus",
+    "zh": "莲",
+    "en": "Lotus",
+    "family": "plant",
+    "description": "莲纹以缠枝莲、莲池或莲瓣形式出现，既做边饰，也做中心图案。莲花在佛教与文人语境中都有丰富含义，但本项目只先做视觉标记，不把象征意义一概而论。"
+  },
+  {
+    "key": "floral",
+    "zh": "花卉",
+    "en": "Floral",
+    "family": "plant",
+    "description": "花卉纹是范围最宽的标签，包含折枝、缠枝、团花与花瓣边饰。它连接了大部分器物，也暴露出宽标签的局限：越抽象，越容易遮蔽具体花种、笔法与市场差异。"
+  },
+  {
+    "key": "chrysanthemum",
+    "zh": "菊",
+    "en": "Chrysanthemum",
+    "family": "plant",
+    "description": "菊瓣、菊纹在碗、盘与香炉上以不同形式出现。标签主要来自馆方标题中的“chrysanthemum”或清晰可见的菊瓣形制。"
+  },
+  {
+    "key": "plum",
+    "zh": "梅",
+    "en": "Plum blossom",
+    "family": "plant",
+    "description": "梅枝、梅花与鸟的组合常出现在小件瓷器上。样本中只有极少数器物带此标签，适合用来检查标签的覆盖面。"
+  },
+  {
+    "key": "fruit",
+    "zh": "果实",
+    "en": "Fruits & gourds",
+    "family": "plant",
+    "description": "石榴、瓜果、葫芦与葡萄都按“果实”工作标签处理；它们是植物性纹样，也常出现在吉祥图案中。"
+  },
+  {
+    "key": "dragon",
+    "zh": "龙",
+    "en": "Dragon",
+    "family": "animal",
+    "description": "龙纹在元代以后的青花中十分常见，也被西亚陶工重新演绎。本项目把“可见龙形”与“具体王权或宗教含义”分开处理。"
+  },
+  {
+    "key": "bird",
+    "zh": "鸟",
+    "en": "Bird",
+    "family": "animal",
+    "description": "雀、鹭、鹤、莺等不同鸟类都被归入这个较宽的工作标签。若要看更细的差异，需要回到器物标题与图像本身。"
+  },
+  {
+    "key": "animal",
+    "zh": "瑞兽",
+    "en": "Animals",
+    "family": "animal",
+    "description": "鹿、马、猴、象、狮、蝙蝠等动物性形象合并在此。它是一个方便探索的入口，不是博物馆的动物分类。"
+  },
+  {
+    "key": "landscape",
+    "zh": "山水",
+    "en": "Landscape",
+    "family": "narrative",
+    "description": "山水、树石、亭台与远景构图归于此类。山水画不是“自然照片”，而是一套观看与构图的传统。"
+  },
+  {
+    "key": "figure",
+    "zh": "人物",
+    "en": "Figures",
+    "family": "narrative",
+    "description": "人物包括婴戏、高士、故事画中的人物与欧洲叙事中的角色。它们提示我们：青花也承载叙事。"
+  },
+  {
+    "key": "cloudwave",
+    "zh": "云水",
+    "en": "Clouds & waves",
+    "family": "environment",
+    "description": "云纹、水波、水藻与水纹边界被合并在一个标签里。它既可以做背景，也可以做器物口沿、盘心的边框。"
+  },
+  {
+    "key": "geometric",
+    "zh": "几何边饰",
+    "en": "Geometric ornament",
+    "family": "order",
+    "description": "回纹、菱格、放射线、分格与建筑式边饰归入此列。它们常承担组织画面的作用，而不仅是“装饰”。"
+  },
+  {
+    "key": "inscription",
+    "zh": "铭文",
+    "en": "Inscription / mark",
+    "family": "order",
+    "description": "题诗、铭文、款识与东印度公司纹章等文字或标志性记号归入此列。它连接了器物、工匠、订单与收藏制度。"
+  }
+]

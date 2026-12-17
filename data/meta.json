@@ -1,0 +1,87 @@
+{
+  "siteVersion": "0.1",
+  "generatedAt": "2026-12-18",
+  "objectCount": 47,
+  "sourceCounts": {
+    "The Metropolitan Museum of Art": 24,
+    "Cleveland Museum of Art": 23
+  },
+  "regionCounts": {
+    "china": 21,
+    "vietnam": 2,
+    "islamic": 4,
+    "europe": 9,
+    "japan": 8,
+    "korea": 3
+  },
+  "dateRange": {
+    "start": 1300,
+    "end": 1925,
+    "label": "14—20 世纪"
+  },
+  "motifCount": 15,
+  "sources": [
+    {
+      "name": "The Metropolitan Museum of Art",
+      "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/{id}",
+      "searchApi": "https://collectionapi.metmuseum.org/public/collection/v1.1/search",
+      "note": "Object records retrieved 2026-12-18. v1.1 search uses offset/limit pagination; the older v1 search endpoint was retired on 2026-10-01."
+    },
+    {
+      "name": "Cleveland Museum of Art",
+      "api": "https://openaccess-api.clevelandart.org/api/artworks/",
+      "note": "Open Access search + object endpoint; retrieved 2026-12-18. Only CC0 records with images were used."
+    }
+  ],
+  "notes": [
+    "这是一个主题性样本，不是各馆全部蓝白器收藏，也不是随机抽样。",
+    "器物名称保留馆方英文原题；中文题名为项目译写，用于中文界面的阅读辅助。",
+    "纹样标签由项目组根据标题与图像进行的视觉工作标签，不是馆方字段；可以多标。",
+    "航线图是解释性的示意综合，不表示任何单件器物的实际流传路径，也不等同于精确的贸易统计。",
+    "窑火实验室仅演示钴料、温度、气氛等变量之间的示意关系，不是科学预测、材料检测或器物复仿制。",
+    "本轮切片使用 The Met 与 Cleveland Museum of Art 两家机构；Art Institute of Chicago 等来源留待后续扩展。"
+  ],
+  "search": {
+    "retrievedAt": "2026-12-18",
+    "met": {
+      "searchEndpoint": "https://collectionapi.metmuseum.org/public/collection/v1.1/search",
+      "queries": [
+        "departmentId=6 · hasImages=true · q=blue and white / blue and white dish / blue and white porcelain / Jingdezhen",
+        "departmentId=14 · hasImages=true · q=blue and white / blue and white porcelain",
+        "departmentId=12 · hasImages=true · q=blue and white / blue and white porcelain"
+      ],
+      "endpointNote": "The original v1 /search endpoint was retired on 2026-10-01 and returned a 410 notice; object records were read from /public/collection/v1/objects/{id}."
+    },
+    "cleveland": {
+      "searchEndpoint": "https://openaccess-api.clevelandart.org/api/artworks/",
+      "queries": [
+        "q=blue and white porcelain · has_image=1 · cc0=1",
+        "targeted review: Iznik · Arita · Delft blue · Hirado · blue and white Japan"
+      ]
+    }
+  },
+  "selection": [
+    "要求对象有图像，且馆方权利标记为公共领域或 CC0。",
+    "以标题、馆方分类和可见图像共同判断是否为蓝白装饰（underglaze cobalt-blue 或 tin-glazed blue），排除明显非陶瓷、绘画、织物与黑白摄影记录。",
+    "为控制‘青花’主题的边界，本轮优先保留以釉下钴蓝为主要装饰色的器物；带明显多彩釉上装饰的器物大多不进入首轮样本。",
+    "选样不是随机抽样；优先纳入图像清楚、元数据可核、能覆盖不同地区和世纪的器物。",
+    "中文题名、纹样标签和地区归并为项目组工作字段，馆方原始标题、文化字段、材质与链接均保留。"
+  ],
+  "reading": [
+    "Finlay, Robert. The Pilgrim Art: Cultures of Porcelain in World History. University of California Press, 2010.",
+    "Carswell, John. Blue and White: Chinese Porcelain Around the World. British Museum Press, 2000.",
+    "The Metropolitan Museum of Art, Heilbrunn Timeline of Art History (essays and object records on Chinese, Japanese, Islamic and European ceramics).",
+    "Cleveland Museum of Art, Open Access collection records and object labels."
+  ],
+  "credits": [
+    "ECharts 5.6.0 (Apache License 2.0), bundled locally.",
+    "ECharts world map data (Natural Earth-derived, public domain), bundled locally.",
+    "Hero object: Plate with fish, The Metropolitan Museum of Art, object 39638, Open Access (CC0)."
+  ],
+  "caveats": [
+    "themes are not exhaustive",
+    "visual tags are interpretive",
+    "routes are not object-level provenance",
+    "kiln lab is illustrative"
+  ]
+}

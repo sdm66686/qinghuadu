@@ -1,0 +1,64 @@
+{
+  "notice": "本图是研究性的示意综合，用来组织讨论，不表示任何单件器物的实际流传路径。航线、港口与“主线/支线”的判断都在研究说明中说明。",
+  "routeTypes": {
+    "core": "主线航段",
+    "branch": "支线航段"
+  },
+  "nodes": {
+    "jingdezhen": { "zh": "景德镇", "en": "Jingdezhen", "coords": [117.18, 29.27], "kind": "production", "note": "中国江西，青花瓷的重要产地" },
+    "guangzhou": { "zh": "广州", "en": "Guangzhou", "coords": [113.26, 23.13], "kind": "port", "note": "华南沿海的出海口岸" },
+    "malacca": { "zh": "马六甲", "en": "Malacca", "coords": [102.25, 2.19], "kind": "port", "note": "马六甲海峡的重要转运节点" },
+    "hormuz": { "zh": "霍尔木兹", "en": "Hormuz", "coords": [56.45, 27.10], "kind": "port", "note": "波斯湾入口" },
+    "goa": { "zh": "果阿", "en": "Goa", "coords": [73.83, 15.29], "kind": "port", "note": "葡萄牙人在印度西海岸的据点" },
+    "cape": { "zh": "好望角", "en": "Cape of Good Hope", "coords": [18.47, -34.36], "kind": "waypoint", "note": "绕过非洲南端的关键航点" },
+    "lisbon": { "zh": "里斯本", "en": "Lisbon", "coords": [-9.14, 38.72], "kind": "destination", "note": "16 世纪以后进入欧洲的重要港口" },
+    "batavia": { "zh": "巴达维亚", "en": "Batavia", "coords": [106.85, -6.21], "kind": "port", "note": "荷兰东印度公司的亚洲枢纽" },
+    "amsterdam": { "zh": "阿姆斯特丹", "en": "Amsterdam", "coords": [4.90, 52.37], "kind": "destination", "note": "欧洲的消费与转口中心" },
+    "arita": { "zh": "有田", "en": "Arita", "coords": [129.93, 33.19], "kind": "production", "note": "日本蓝白瓷的重要产地" }
+  },
+  "phases": [
+    {
+      "id": "monsoon",
+      "label": "14—15 世纪",
+      "title": "季风与转运",
+      "years": [1300, 1500],
+      "story": "元代与明初，景德镇青花经广州、马六甲等港口进入印度洋贸易网络。霍尔木兹等波斯湾节点，是早期青花进入西亚与更远市场的重要中转地。",
+      "routes": [
+        { "from": "jingdezhen", "to": "guangzhou", "type": "core" },
+        { "from": "guangzhou", "to": "malacca", "type": "core" },
+        { "from": "malacca", "to": "hormuz", "type": "core" }
+      ],
+      "nodes": ["jingdezhen", "guangzhou", "malacca", "hormuz"]
+    },
+    {
+      "id": "iberian",
+      "label": "16 世纪",
+      "title": "里斯本的方向",
+      "years": [1500, 1600],
+      "story": "绕过好望角的欧亚海路改变了蓝白瓷进入欧洲的尺度。果阿、好望角与里斯本在这一阶段的叙事中成为关键节点；明代青花与订烧器形也逐渐参与欧洲市场。",
+      "routes": [
+        { "from": "jingdezhen", "to": "guangzhou", "type": "core" },
+        { "from": "guangzhou", "to": "malacca", "type": "core" },
+        { "from": "malacca", "to": "goa", "type": "branch" },
+        { "from": "goa", "to": "cape", "type": "core" },
+        { "from": "cape", "to": "lisbon", "type": "core" }
+      ],
+      "nodes": ["jingdezhen", "guangzhou", "malacca", "goa", "cape", "lisbon"]
+    },
+    {
+      "id": "voc",
+      "label": "17—18 世纪",
+      "title": "东印度公司与蓝色回响",
+      "years": [1600, 1800],
+      "story": "荷兰东印度公司以巴达维亚为海上枢纽，把中国青花与日本有田的蓝白瓷运往欧洲。代尔夫特、圣克卢与尚蒂伊等地也在阅读、模仿、改造这种蓝色。",
+      "routes": [
+        { "from": "jingdezhen", "to": "guangzhou", "type": "core" },
+        { "from": "guangzhou", "to": "batavia", "type": "core" },
+        { "from": "batavia", "to": "cape", "type": "core" },
+        { "from": "cape", "to": "amsterdam", "type": "core" },
+        { "from": "arita", "to": "batavia", "type": "branch" }
+      ],
+      "nodes": ["jingdezhen", "guangzhou", "batavia", "cape", "amsterdam", "arita"]
+    }
+  ]
+}
