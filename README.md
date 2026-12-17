@@ -9,6 +9,8 @@
 - 样本：47 件开放馆藏（The Met 24 件，Cleveland Museum of Art 23 件）
 - 技术：纯静态 HTML / CSS / JavaScript，无构建步骤、无外部 CDN；运行时不需要网络 API
 - 项目目录：`qinghua_du/`，与“时光藏珍”项目相互独立
+- 线上原型：<https://sdm66686.github.io/qinghuadu/>
+- 源码仓库：<https://github.com/sdm66686/qinghuadu>
 
 ![青花渡首屏](previews/final/01_hero_1920.png)
 
@@ -121,7 +123,11 @@
 
 ## 04 / 运行
 
-要求：一个能通过 HTTP 提供静态文件的本地服务器。
+公开站点（GitHub Pages）：
+
+<https://sdm66686.github.io/qinghuadu/>
+
+本地运行要求：一个能通过 HTTP 提供静态文件的本地服务器。
 
 ```powershell
 cd qinghua_du
@@ -139,6 +145,14 @@ http://127.0.0.1:8137/
 - ECharts 与 world map JSON 都在 `assets/vendor/`，运行时不会请求 CDN 或博物馆 API；
 - 页面使用本地文件 `data/*.json` 与 `assets/objects/*.webp`；
 - 在 URL 后添加 `?qa=1` 会设置 `document.documentElement.dataset.qa = "ready"`，只是本地测试用的标记，不影响正常页面。
+
+### 展示物料
+
+- A3 海报 PDF：[`deliverables/青花渡_项目总览_A3.pdf`](deliverables/青花渡_项目总览_A3.pdf)
+- A3 海报高清 PNG（约 300 dpi）：[`deliverables/青花渡_项目总览_A3.png`](deliverables/青花渡_项目总览_A3.png)
+- 屏幕预览：[`deliverables/青花渡_项目总览_预览.png`](deliverables/青花渡_项目总览_预览.png)
+- 海报可编辑源文件：[`deliverables/poster.html`](deliverables/poster.html)
+- 5 分钟演示路线与打印建议：[`deliverables/展示说明.md`](deliverables/展示说明.md)
 
 ---
 
@@ -162,12 +176,21 @@ qinghua_du/
 │  ├─ vendor/world.json
 │  ├─ favicon.svg
 │  └─ grain.png
+├─ deliverables/
+│  ├─ poster.html          海报可编辑源文件
+│  ├─ 青花渡_项目总览_A3.pdf
+│  ├─ 青花渡_项目总览_A3.png
+│  ├─ 青花渡_项目总览_预览.png
+│  ├─ qr_qinghuadu.png     指向线上原型的二维码
+│  └─ 展示说明.md           5 分钟演示路线与打印建议
 ├─ scripts/
 │  └─ build_data.py        数据构建、图像处理、bgColor 计算
-├─ data_raw/               原始 API 快照、源图、候选拼图
-├─ previews/               设计草图、实验截图与最终预览
-├─ test/                   早期 ECharts 地图测试
+├─ data_raw/               本地原始 API 快照、源图、候选拼图（不随公开仓库发布）
+├─ previews/               首屏概念稿与最终截图
+├─ test/                   早期 ECharts 地图测试（本地）
 ├─ 青花渡_项目蓝图_v0.1.md  概念蓝图
+├─ .gitignore
+├─ .nojekyll
 └─ README.md
 ```
 
@@ -197,6 +220,8 @@ python scripts/build_data.py
 - `data_raw` 里的旧候选与黑白/多彩器等排除项仍可能保留，以便追溯“为什么没有选它”；
 - The Met 的旧 v1 search 接口已退役，若重新检索，请使用 v1.1 并按返回的分页信息取值；
 - 新增器物时，应同步检查其图像是否适合放入 `assets/objects/`，并重新检查总样本与纹样计数。
+
+> 公开仓库不包含 `data_raw/`（约 135 MB 原始快照）与 `test/`，以保持仓库轻量；完整研究资料中另含原始数据与构建材料。若要在新机器上重建数据，需先补齐 `data_raw/`，再运行 `python scripts/build_data.py`。
 
 ---
 
@@ -267,13 +292,15 @@ qinghuadu_record_v2
 3. 为每件器物增加项目组研究笔记与明确的馆方/项目字段对照；
 4. 为星图和航线提供数据导出与更明确的证据等级；
 5. 做完整的无障碍审计与移动端实机测试；
-6. 将项目部署到独立的新仓库（如 GitHub Pages）；**不要**自动改动现有“时光藏珍”仓库。
+6. 项目已部署到独立的公开仓库 `sdm66686/qinghuadu`，使用 GitHub Pages；后续可绑定自定义域名并继续补充证据级。
 
 ---
 
 ## 11 / 本地验证
 
 本项目在开发过程中用无头 Chromium 做过本地检查；最终截图保存在 `previews/final/`。
+
+线上版本已部署到 <https://sdm66686.github.io/qinghuadu/>；海报从同一 HTML/CSS 导出为单页 A3 PDF，并保留约 300 dpi PNG。
 
 已验证的主要流程：
 

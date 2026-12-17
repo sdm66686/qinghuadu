@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>青花渡 · 项目总览海报</title>
+<style>
+@page{size:297mm 420mm;margin:0}
+:root{
+  --ink:#051321;
+  --ink-2:#06192b;
+  --cobalt:#0f3656;
+  --cobalt-mid:#1b507a;
+  --ice:#a9cbe9;
+  --ice-soft:#dce9f3;
+  --porcelain:#f4f1e8;
+  --paper:#f1ece2;
+  --copper:#b44735;
+  --copper-soft:#c98f77;
+  --text:#12283a;
+  --muted:#687c87;
+  --line:rgba(18,49,75,.16);
+  --serif:"Noto Serif SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","Microsoft YaHei",sans-serif;
+  --latin:"Baskerville","Palatino Linotype","Georgia",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ink)}
+body{width:1123px;height:1588px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.poster{
+  position:relative;width:1123px;height:1588px;overflow:hidden;display:flex;flex-direction:column;
+  background-color:var(--paper);background-image:url("../assets/grain.png");color:var(--text);
+  font-family:var(--sans);font-size:10px;line-height:1.65;
+}
+.nowrap{white-space:nowrap}
+
+/* ---------- dark hero ---------- */
+.hero{
+  flex:0 0 500px;position:relative;overflow:hidden;color:var(--porcelain);
+  background:
+    radial-gradient(ellipse 74% 95% at 80% 48%, rgba(37,103,154,.78) 0%, rgba(16,57,93,.60) 28%, rgba(7,27,48,.28) 58%, rgba(5,19,33,0) 82%),
+    radial-gradient(ellipse 52% 78% at 4% 100%, rgba(15,48,79,.58), transparent 72%),
+    linear-gradient(118deg,#071d31 0%,#06182a 48%,#04111f 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(rgba(170,207,238,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(170,207,238,.06) 1px,transparent 1px);
+  background-size:76px 76px;
+  -webkit-mask-image:radial-gradient(ellipse 68% 90% at 78% 50%,#000 0%,rgba(0,0,0,.65) 45%,transparent 82%);
+  mask-image:radial-gradient(ellipse 68% 90% at 78% 50%,#000 0%,rgba(0,0,0,.65) 45%,transparent 82%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(3,12,22,.55),transparent 52%),linear-gradient(0deg,rgba(3,12,22,.45),transparent 34%);
+}
+.hero-inner{position:relative;z-index:1;height:100%;padding:27px 52px 29px;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:33px;height:33px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(200,224,242,.4)}
+.brand b{display:block;font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.12em}
+.brand span{display:block;font-family:var(--latin);font-size:6.5px;letter-spacing:.26em;color:#86a9c7;margin-top:2px}
+.top-meta{font-family:var(--latin);font-size:6.8px;line-height:1.7;letter-spacing:.17em;color:#7fa0bb;text-align:right}
+.hero-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:34px;padding-bottom:8px}
+.hero-copy{width:575px;flex:0 0 auto}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 13px;font-family:var(--latin);font-size:7px;letter-spacing:.28em;color:#91b6d6}
+.eyebrow::before{content:"";width:26px;height:1px;background:rgba(155,193,227,.52)}
+h1{display:flex;align-items:flex-start;gap:13px;margin:0;font-family:var(--serif);font-size:96px;line-height:.95;font-weight:500;letter-spacing:.06em;color:#f5f3eb}
+.seal{
+  width:25px;height:36px;display:grid;place-items:center;margin-top:7px;background:var(--copper);color:#f7eee3;
+  font-family:var(--serif);font-size:16px;line-height:1;writing-mode:vertical-rl;transform:rotate(2deg);
+  box-shadow:inset 0 0 0 1px rgba(255,238,224,.26);
+}
+.latin{margin:9px 0 0;font-family:var(--latin);font-size:13px;letter-spacing:.39em;color:#9bc1e2}
+.tagline{margin:27px 0 0;font-family:var(--serif);font-size:24px;line-height:1.2;letter-spacing:.14em;color:#eaf1f6}
+.question{
+  max-width:455px;margin:19px 0 0;padding-left:14px;border-left:1px solid rgba(201,124,102,.7);
+  font-size:12.5px;line-height:1.9;color:#a8bfd3;letter-spacing:.03em;
+}
+.hero-plate{position:relative;width:386px;height:386px;flex:0 0 386px;margin-right:12px}
+.hero-plate .orbit{position:absolute;border-radius:50%;pointer-events:none}
+.hero-plate .orbit-a{inset:-10%;border:1px solid rgba(154,197,235,.15)}
+.hero-plate .orbit-b{inset:-22%;border:1px dashed rgba(154,197,235,.13)}
+.hero-plate .glow{position:absolute;inset:5%;border-radius:50%;background:radial-gradient(circle,rgba(82,151,205,.35),rgba(25,79,124,.1) 50%,transparent 70%);filter:blur(16px)}
+.hero-plate img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 38px rgba(0,0,0,.5)) drop-shadow(0 0 34px rgba(94,167,226,.14))}
+.plate-caption{position:absolute;left:0;right:0;bottom:-10px;text-align:center;font-family:var(--latin);font-size:6.5px;letter-spacing:.13em;color:#6f93ae}
+
+/* ---------- paper ---------- */
+.paper{flex:1;min-height:0;padding:24px 52px 20px;display:flex;flex-direction:column}
+.stats-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid rgba(178,110,89,.45);padding-top:11px}
+.section-kicker{font-family:var(--latin);font-size:6.8px;letter-spacing:.22em;color:#996c58}
+.stats-note{font-size:8px;letter-spacing:.05em;color:#7f8d8b}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--line);margin-top:10px}
+.stat{padding:8px 12px 12px;border-left:1px solid var(--line);min-width:0}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-family:var(--latin);font-size:32px;line-height:1;font-weight:400;color:#164a74;letter-spacing:.01em}
+.stat b.date-value{font-size:26px;letter-spacing:0}
+.stat span{display:block;margin-top:6px;font-size:8px;letter-spacing:.08em;color:#70848a}
+.region-row{display:flex;align-items:center;gap:14px;margin-top:11px}
+.region-bar{display:flex;height:5px;flex:1;background:#e4ded2;overflow:hidden}
+.region-bar i{display:block;height:100%}
+.region-bar .r-china{width:44.68%;background:#123f63}
+.region-bar .r-europe{width:19.15%;background:#1e5c88}
+.region-bar .r-japan{width:17.02%;background:#5e99c2}
+.region-bar .r-islamic{width:8.51%;background:#b44735}
+.region-bar .r-korea{width:6.38%;background:#8eaec5}
+.region-bar .r-vietnam{width:4.26%;background:#c2d6e4}
+.region-caption{font-size:7.8px;color:#75858a;letter-spacing:.02em;white-space:nowrap}
+.region-caption b{font-weight:600;color:#3e5c6e}
+
+.chapters{margin-top:17px}
+.chapters-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+.chapters-head h2{margin:0;font-family:var(--serif);font-size:22px;line-height:1.2;font-weight:600;letter-spacing:.06em;color:#17384f}
+.chapters-head p{margin:0;font-size:8px;color:#7a8b8e;letter-spacing:.04em}
+.chapter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px 18px;margin-top:12px}
+.chapter-card{min-width:0}
+.chapter-shot{
+  position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a2136;
+  border:1px solid rgba(18,49,75,.2);box-shadow:0 4px 13px rgba(57,48,30,.12);
+}
+.chapter-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.chapter-meta{display:flex;align-items:baseline;gap:8px;margin-top:9px}
+.chapter-num{font-family:var(--latin);font-size:10px;letter-spacing:.04em;color:var(--copper)}
+.chapter-meta h3{margin:0;font-family:var(--serif);font-size:15px;line-height:1.25;font-weight:600;letter-spacing:.04em;color:#183b52}
+.chapter-desc{margin:4px 0 0;font-size:9.5px;line-height:1.65;color:#657a82}
+
+.research{
+  flex:1;min-height:0;margin-top:16px;padding-top:13px;border-top:1px solid rgba(18,49,75,.2);
+  display:grid;grid-template-columns:1.05fr 1.1fr .85fr;gap:25px;
+}
+.research-col h3{margin:0 0 8px;font-family:var(--serif);font-size:15px;line-height:1.2;font-weight:600;letter-spacing:.04em;color:#173a52}
+.research-col h3 span{font-family:var(--latin);font-size:7.5px;letter-spacing:.12em;font-weight:400;color:#99705d;margin-left:7px}
+.research-col p{margin:0;font-size:10px;line-height:1.75;color:#5c727b}
+.research-col ul{margin:0;padding:0;list-style:none}
+.research-col li{position:relative;padding-left:12px;margin-bottom:4px;font-size:10px;line-height:1.7;color:#5c727b}
+.research-col li::before{content:"";position:absolute;left:0;top:.65em;width:4px;height:4px;border:1px solid #3f718f;border-radius:50%}
+.source-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid rgba(18,49,75,.12);padding:5px 0;font-size:9.5px;line-height:1.35;color:#405f70}
+.source-line:first-of-type{border-top:0;padding-top:0}
+.source-line b{font-weight:500}
+.source-line strong{font-family:var(--latin);font-weight:400;font-size:13px;line-height:1;color:#1d527c}
+.source-note{margin-top:8px!important;font-size:8.8px!important;line-height:1.65!important;color:#7b898b!important}
+.project-credit{margin-top:10px;padding-top:8px;border-top:1px solid rgba(18,49,75,.14);font-size:8.2px;line-height:1.7;color:#849090}
+
+/* ---------- footer ---------- */
+.footer{flex:0 0 98px;background:#04111e;color:#dce7ef;padding:13px 52px 9px;display:flex;flex-direction:column;justify-content:space-between}
+.footer-main{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.footer-brand{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.footer-brand img{width:31px;height:31px;object-fit:cover;border-radius:50%}
+.footer-brand b{display:block;font-family:var(--serif);font-size:14px;letter-spacing:.12em;font-weight:600}
+.footer-brand span{display:block;margin-top:2px;font-family:var(--latin);font-size:6.4px;letter-spacing:.2em;color:#7796af}
+.footer-url{text-align:center;flex:1}
+.footer-url a{display:block;font-family:var(--latin);font-size:12px;letter-spacing:.06em;color:#e2edf5;text-decoration:none}
+.footer-url span{display:block;margin-top:4px;font-size:7.3px;color:#7d99ae;letter-spacing:.03em}
+.footer-qr{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.footer-qr img{width:46px;height:46px;background:#fff;padding:7px;display:block}
+.footer-qr span{font-family:var(--latin);font-size:6.2px;line-height:1.55;letter-spacing:.12em;color:#7d99ae}
+.footer-fine{font-size:6.7px;letter-spacing:.05em;color:#607c91;text-align:center}
+
+@media print{
+  html,body{margin:0!important;background:#04111e}
+  .poster{width:1122.52px;height:1587.4px}
+}
+</style>
+</head>
+<body>
+<div class="poster">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="topbar">
+        <div class="brand">
+          <img src="../assets/hero/plate_fish.webp" alt="">
+          <div><b>青花渡</b><span>THE COBALT CROSSING</span></div>
+        </div>
+        <div class="top-meta">DIGITAL HUMANITIES RESEARCH PROTOTYPE<br>V0.1 · 2026</div>
+      </div>
+      <div class="hero-main">
+        <div class="hero-copy">
+          <p class="eyebrow">A DIGITAL ATLAS OF BLUE-AND-WHITE PORCELAIN</p>
+          <h1>青花渡<span class="seal" aria-hidden="true">瓷</span></h1>
+          <p class="latin">THE COBALT CROSSING</p>
+          <p class="tagline">一碗青花，万里渡海。</p>
+          <p class="question">一件青花瓷，如何把景德镇的窑火、印度洋的季风与欧洲的餐桌，连接在同一种蓝色里？</p>
+        </div>
+        <div class="hero-plate">
+          <span class="orbit orbit-a"></span>
+          <span class="orbit orbit-b"></span>
+          <span class="glow"></span>
+          <img src="../assets/hero/plate_fish.webp" alt="">
+          <div class="plate-caption">青花鱼纹盘 · 元，14 世纪中期 · THE MET 39638 · CC0</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="paper">
+    <section class="stats-head" aria-label="项目数据">
+      <span class="section-kicker">DATA SLICE · 2026-12-18</span>
+      <span class="stats-note">不是全馆藏，也不是随机抽样</span>
+    </section>
+    <section class="stats">
+      <div class="stat"><b>47</b><span>首批开放样本</span></div>
+      <div class="stat"><b>2</b><span>馆藏机构</span></div>
+      <div class="stat"><b>15</b><span>纹样工作标签</span></div>
+      <div class="stat"><b>32</b><span>标签共现关系</span></div>
+      <div class="stat"><b>3</b><span>航路时代</span></div>
+      <div class="stat"><b class="date-value">14—20 世纪</b><span>样本年代跨度</span></div>
+    </section>
+    <div class="region-row">
+      <div class="region-bar" aria-hidden="true">
+        <i class="r-china"></i><i class="r-europe"></i><i class="r-japan"></i><i class="r-islamic"></i><i class="r-korea"></i><i class="r-vietnam"></i>
+      </div>
+      <div class="region-caption"><b>地区分布</b> 中国 21 · 欧洲 9 · 日本 8 · 伊斯兰世界 4 · 朝鲜半岛 3 · 越南 2</div>
+    </div>
+
+    <section class="chapters">
+      <div class="chapters-head">
+        <h2>六个章节</h2>
+        <p>从观看、实验、关系，到个人记录 · SIX CHAPTERS</p>
+      </div>
+      <div class="chapter-grid">
+        <article class="chapter-card">
+          <div class="chapter-shot"><img src="../previews/final/01_hero_1920.png" alt="青花渡首屏"></div>
+          <div class="chapter-meta"><span class="chapter-num">01</span><h3>入瓷</h3></div>
+          <p class="chapter-desc">以 The Met 39638 元代鱼纹盘开场，交代样本、方法与问题。</p>
+        </article>
+        <article class="chapter-card">
+          <div class="chapter-shot"><img src="../previews/final/05_kiln_fired_1920.png" alt="窑火实验室"></div>
+          <div class="chapter-meta"><span class="chapter-num">02</span><h3>窑火</h3></div>
+          <p class="chapter-desc">调钴料、浓度、温度与气氛，生成一张可收进瓷录的烧成卡。</p>
+        </article>
+        <article class="chapter-card">
+          <div class="chapter-shot"><img src="../previews/final/03_motifs_fish_1920.png" alt="纹样星图"></div>
+          <div class="chapter-meta"><span class="chapter-num">03</span><h3>纹样</h3></div>
+          <p class="chapter-desc">15 个标签、32 组共现关系；点一颗星，看它连接了谁。</p>
+        </article>
+        <article class="chapter-card">
+          <div class="chapter-shot"><img src="../previews/final/04_routes_phase1_1920.png" alt="瓷路地图"></div>
+          <div class="chapter-meta"><span class="chapter-num">04</span><h3>瓷路</h3></div>
+          <p class="chapter-desc">10 个节点、3 个时期的示意航线，说明航线不是器物实际流传路线。</p>
+        </article>
+        <article class="chapter-card">
+          <div class="chapter-shot"><img src="../previews/final/06_archive_1920.png" alt="青花图鉴"></div>
+          <div class="chapter-meta"><span class="chapter-num">05</span><h3>图鉴</h3></div>
+          <p class="chapter-desc">47 件开放样本的多维筛选、馆方原题与详情。</p>
+        </article>
+        <article class="chapter-card">
+          <div class="chapter-shot"><img src="../previews/final/07_record_drawer_1920.png" alt="我的瓷录"></div>
+          <div class="chapter-meta"><span class="chapter-num">06</span><h3>我的瓷录</h3></div>
+          <p class="chapter-desc">笔记、并置比较与 Markdown 导出，只保存在当前浏览器。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="research">
+      <div class="research-col">
+        <h3>方法<span>METHOD</span></h3>
+        <ul>
+          <li>47 件样本来自两家馆的开放图像，以蓝白装饰为主要门槛，不是随机抽样。</li>
+          <li>保留馆方英文原题；中文译名、项目分期、地区归并与纹样标签为项目工作字段。</li>
+          <li>每条记录保留馆方页面与图像许可；中文界面不等同于馆方分类。</li>
+        </ul>
+      </div>
+      <div class="research-col">
+        <h3>边界<span>BOUNDARIES</span></h3>
+        <ul>
+          <li>窑火实验室是教学示意，不是科学复原、检测或器物鉴定。</li>
+          <li>航线是研究性叙事示意，不是单件器物的流传证明。</li>
+          <li>纹样共现不等于历史影响；节点大小是频次，不是重要性排名。</li>
+          <li>19—20 世纪对象进入图鉴，未被强行纳入 14—18 世纪航线。</li>
+        </ul>
+      </div>
+      <div class="research-col">
+        <h3>来源<span>SOURCES</span></h3>
+        <div class="source-line"><b>The Metropolitan Museum of Art</b><strong>24</strong></div>
+        <div class="source-line"><b>Cleveland Museum of Art</b><strong>23</strong></div>
+        <p class="source-note">开放数据与 CC0 / 公共领域图像。The Met 检索使用 v1.1；旧 v1 search 于 2026-10-01 退役。</p>
+        <p class="source-note">ECharts 5.6.0 · 本地渲染 · 独立课程研究原型，非两馆官方项目。</p>
+      </div>
+      <p class="project-credit" style="grid-column:1/-1">“青花渡”不是一座完整的线上博物馆，而是一次可追溯、可比较、可重做的样本切片。研究问题、中文叙事与交互均围绕“蓝与白如何流动、如何被分类、又如何被误读”展开。</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <img src="../assets/hero/plate_fish.webp" alt="">
+        <div><b>青花渡</b><span>THE COBALT CROSSING</span></div>
+      </div>
+      <div class="footer-url">
+        <a href="https://sdm66686.github.io/qinghuadu/">sdm66686.github.io/qinghuadu/</a>
+        <span>github.com/sdm66686/qinghuadu · 47 open-access objects · research prototype v0.1</span>
+      </div>
+      <div class="footer-qr">
+        <img src="./qr_qinghuadu.png" alt="二维码：打开青花渡线上原型">
+        <span>SCAN TO<br>OPEN</span>
+      </div>
+    </div>
+    <div class="footer-fine">独立课程研究原型 · The Metropolitan Museum of Art + Cleveland Museum of Art · Open Access / CC0 · 2026-12-18</div>
+  </footer>
+</div>
+</body>
+</html>
