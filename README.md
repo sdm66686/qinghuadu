@@ -152,6 +152,8 @@ http://127.0.0.1:8137/
 - A3 海报高清 PNG（约 300 dpi）：[`deliverables/青花渡_项目总览_A3.png`](deliverables/青花渡_项目总览_A3.png)
 - 屏幕预览：[`deliverables/青花渡_项目总览_预览.png`](deliverables/青花渡_项目总览_预览.png)
 - 海报可编辑源文件：[`deliverables/poster.html`](deliverables/poster.html)
+- 8 页展示简报（含演讲备注）：[`deliverables/青花渡_展示简报.pptx`](deliverables/青花渡_展示简报.pptx) / [`PDF 备份`](deliverables/青花渡_展示简报.pdf)
+- 功能、数据来源与算法详细对照：[`deliverables/功能-数据-算法说明.md`](deliverables/功能-数据-算法说明.md)
 - 5 分钟演示路线与打印建议：[`deliverables/展示说明.md`](deliverables/展示说明.md)
 
 ---
@@ -182,6 +184,9 @@ qinghua_du/
 │  ├─ 青花渡_项目总览_A3.png
 │  ├─ 青花渡_项目总览_预览.png
 │  ├─ qr_qinghuadu.png     指向线上原型的二维码
+│  ├─ 青花渡_展示简报.pptx  8 页课堂展示简报（含备注）
+│  ├─ 青花渡_展示简报.pdf   PPT 的 PDF 备份
+│  ├─ 功能-数据-算法说明.md 功能、来源、算法、字段的详细对照
 │  └─ 展示说明.md           5 分钟演示路线与打印建议
 ├─ scripts/
 │  └─ build_data.py        数据构建、图像处理、bgColor 计算
